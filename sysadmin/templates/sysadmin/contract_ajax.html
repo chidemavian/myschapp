@@ -1,0 +1,47 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional/EN">
+<html>
+
+
+
+
+{% if getdetails %}
+ <table style="margin-top:0.1%;margin-bottom:2%;font-size: 0.97em;text-align: center" width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+    <tr >
+        <td ><strong>S/N</strong></td>
+        <td ><strong> Subject</strong></td>
+        <td ><strong>Classroom</strong></td>
+        <td ><strong>Teacher </strong></td>        
+        <td ><strong> Term</strong></td>
+        <td ><strong> Delete</strong></td>
+    </tr>
+
+
+    {% for pincode in getdetails %}
+        <tr>
+        <td >  {{ forloop.counter }} </td>
+        <td style="text-align: left"> {{ pincode.subject }}</td>
+        <td > {{ pincode.room.stream.stream_alias }} {{ pincode.room.room }} </td>
+        <td style="text-align: left">  {{ pincode.staffrec.surname }}  {{ pincode.staffrec.firstname }}</td>        
+        <td > {{ pincode.term }}</td>
+        <td >  <a href="#" style="color:blue" onClick= "getdialogtry({{ pincode.id  }});">Remove Subject Teacher</a></td>
+    </tr>
+   {% endfor %}
+</table>
+
+{% else %}
+
+<div style="text-align: center;"> No records found</div>
+{% endif %}
+
+
+
+
+    <script language="javascript" type="text/javascript">
+        function disable(f)
+        {
+            var button = f.elements['submit'];
+            button.value = 'Processing';
+            button.disabled = 'true';
+            return true;
+        }
+    </script>

@@ -1,0 +1,110 @@
+{% extends 'reportsheet/base_cl.htm' %}
+
+{% block sectionTitle %}{% endblock %}
+
+{% block content %}
+
+
+    <input name="submitprint" type= "submit" value="Print Report" onclick = "openrecprint();">
+    <div class="printable">
+      
+    <table width="100%" class="table  table-bordered " id="dataTables-example">
+    
+        <tr >
+            <td style='border:0px solid black'>
+
+                <img style="width: 8em; height: 8em" src="/static/{{ school.logo }}" alt="{{ school.name }}" >
+            </td>
+
+            <td  style="font-family:verdana;width:100%;border:0px solid black">
+            <span style="font-weight:bold;font-size:2em;color:#8b0000;"> {{ school.name }}</span> <br>
+
+            <span style="font-size:1em;text-align:right"> {{ school.address }}</span><br>
+            
+            <span style="font-size:1em"> {{ school.website }}</span>
+            </td>
+        </tr>
+    </table>
+          
+        
+
+        <div style=" margin-top:0%;margin-bottom:0%;border:0px solid black;text-align:center;font-weight:bold; color:#000;">SUBJECT TEACHER'S REPORT</div>
+
+<table style="margin-top:0%;margin-bottom:0.4%" width="100%" class="table  table-bordered" id="dataTables-example">
+
+<tr>
+                        <td>
+                            <span style='font-weight:bold'>Session</span>
+                        </td>
+                        <td>{{ session }}</td>
+                        
+</tr>
+
+  <tr>
+       <td >
+        <span style='font-weight:bold'>Subject</span>
+       </td>
+       
+       <td>{{ subject }}</td>
+                       
+</tr>
+
+<tr>
+                        <td >
+                            <span style='font-weight:bold'>Classroom</span>
+                        </td>
+                        <td>{{ klass }} {{ arm }}</td>
+                        
+
+
+</tr>
+<tr>
+                         <td>
+                            <span style='font-weight:bold'>Term</span>
+                        </td>
+                        <td>{{ term }}</td>
+                       
+
+</tr>
+<tr>
+                         <td><span style='font-weight:bold'>Teacher </span></td>
+                         <td>{{ teacher|title }}</td>
+                       
+                    </tr>
+                </table>
+
+
+<table width="100%" class="table  table-bordered table-hover" id="dataTables-example">
+                <!-- <table style="width:100%;background-color:white;border-collapse:collapse;"> -->
+                    <thead >
+                    <tr style='text-align:center;font-weight:bold'>
+                        <td >S/N</td>
+                        <td >Name</td>
+                        <td >Term Score</td>
+                        <td >Grade</td>
+                        
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for student in data %}
+                        <tr style='text-align:center'>
+                            <td >{{ forloop.counter }}.</td>
+                            <td style='text-align:left'>{{ student.academic_rec.student.surname|title }}   {{ student.academic_rec.student.firstname|title }}  {{ student.academic_rec.student.othername|title }}</td>
+                            <td >{{ student.term_score }}</td>
+                            <td >{{ student.grade_endterm }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+
+
+    </div>
+
+    <script language="javascript" type="text/javascript">
+        function openrecprint()
+        {
+            //alert("welcome");
+            $( ".printable" ).print();
+        }
+    </script>
+{%endblock%}
